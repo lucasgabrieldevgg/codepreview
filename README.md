@@ -24,7 +24,7 @@ Honest limits: for **static** sites (html/css/js/images/fonts). Projects with a 
 npm install && npm test
 ```
 
-**35 checks** (jsdom, no network) over the **CP-CORE** pure functions — MIME map, path skipping, index picking (root `index.html` → shallowest sub-index → first `.html`), the 8 MB/40 MB load plan — plus app boot with a sandboxed iframe and the **anti-vibe guard**: JetBrains Mono everywhere, no gradient-with-transition (the only allowed texture is the hard-stop CRT scanline), no infinite pulse, no secrets.
+**45 checks** (jsdom, no network) over the **CP-CORE** pure functions — MIME map, path skipping, index picking (root `index.html` → shallowest sub-index → first `.html`), the 8 MB/40 MB load plan — plus app boot with a sandboxed iframe and the **anti-vibe guard**: JetBrains Mono everywhere, no gradient-with-transition (the only allowed texture is the hard-stop CRT scanline), no infinite pulse, no secrets.
 
 ## Identity — AMBER PHOSPHOR MONITOR (P3)
 

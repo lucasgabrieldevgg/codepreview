@@ -26,7 +26,7 @@ Abra: **https://lucasgabrieldevgg.github.io/codepreview/**
 npm install && npm test
 ```
 
-**35 checks** (jsdom, sem rede) em cima do **CP-CORE** (funções puras): mapa de MIME, pular `node_modules`/`.git`, escolha do índice (raiz `index.html` → sub-index mais raso → primeiro `.html`), plano de carga 8 MB/40 MB — mais boot do app com iframe sandbox e a **guarda anti-vibe**: JetBrains Mono de ponta a ponta, zero gradiente com transição (única textura: scanline CRT de degrau duro), zero pulso infinito, zero segredo.
+**45 checks** (jsdom, sem rede) em cima do **CP-CORE** (funções puras): mapa de MIME, pular `node_modules`/`.git`, escolha do índice (raiz `index.html` → sub-index mais raso → primeiro `.html`), plano de carga 8 MB/40 MB — mais boot do app com iframe sandbox e a **guarda anti-vibe**: JetBrains Mono de ponta a ponta, zero gradiente com transição (única textura: scanline CRT de degrau duro), zero pulso infinito, zero segredo.
 
 ## Identidade — MONITOR DE FÓSFORO ÂMBAR (P3)
 
