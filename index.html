@@ -120,12 +120,7 @@ body.drag .dz{transform:scale(1.015);background:rgba(255,176,46,.06)}
 .logo:hover svg{transform:scale(1.12) rotate(-4deg)}
 @media (prefers-reduced-motion:reduce){.cp-caret{animation:none}}
 </style>
-<!-- fx-mobile: hero espera o primeiro paint (sem JS, nada fica invisivel) -->
-<script>(function(){var d=document.documentElement;d.classList.add('fx-wait');
-function rel(){requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.remove('fx-wait');});});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',rel);else rel();
-setTimeout(function(){d.classList.remove('fx-wait');},1600);})();</script>
-<style>html.fx-wait *,html.fx-wait *::before,html.fx-wait *::after{animation-play-state:paused!important}</style>
+<!-- causa-raiz 20261212b: sem gate JS universal (fx-wait removido) — loops de assinatura rodam desde o primeiro paint, mesmo se rAF/timer/JS falhar; entrada usa animation-delay; prefers-reduced-motion continua desligando. -->
 </head>
 <body>
 <header class="top">
@@ -215,7 +210,7 @@ async function cache(){return caches.open(CACHE)}
 async function swControlando(){
  if(!('serviceWorker' in navigator))return false;
  try{
-  if(!navigator.serviceWorker.controller)await navigator.serviceWorker.register('./sw.js');
+  if(!navigator.serviceWorker.controller)await navigator.serviceWorker.register('./sw.js?v=20261212b');
   if(!navigator.serviceWorker.controller){
    await navigator.serviceWorker.ready;
    await Promise.race([
@@ -556,5 +551,7 @@ main .box{animation-name:vv-box;animation-duration:3.6s;animation-timing-functio
 @media (prefers-reduced-motion:reduce){.btn.p::before,.logo svg,main .box,.cp-caret{animation:none!important}.box::before{display:none}}
 
 </style>
+<style>/* causa-raiz 20261212b: loops da primeira dobra nunca pausados por gate JS */
+@media (prefers-reduced-motion:no-preference){.btn.p::before,.logo svg,main .box,.box::before,.cp-caret{animation-play-state:running}}</style>
 </body>
 </html>
