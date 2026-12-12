@@ -88,6 +88,37 @@ body.drag::after{content:'Solte a pasta aqui 📁';position:fixed;inset:0;backgr
   main>*:nth-child(n+5){animation-delay:.24s}
 }
 @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== Assinatura de movimento CodePreview: "fósforo preciso" =====
+   Ferramenta: motion contido — título com caret de terminal, painéis
+   que trocam com deslize curto, foco que acende a caixa, toast que
+   sobe. Só transform/opacity; reduced-motion desliga o espetáculo. */
+h1{font-size:clamp(26px,4.6vw,40px);letter-spacing:-.02em}
+.cp-caret{display:inline-block;width:.55em;height:1em;margin-left:.12em;vertical-align:-.12em;background:var(--amber);animation:cp-blink 1.1s steps(1) 6}
+@keyframes cp-blink{50%{opacity:0}}
+.cp-word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+.cp-word>span{display:inline-block;animation:cp-up .6s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*80ms)}
+@keyframes cp-up{from{opacity:0;transform:translateY(110%)}to{opacity:1;transform:none}}
+.box{transition:transform .3s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .3s}
+.box:focus-within{border-color:var(--amber);box-shadow:4px 4px 0 rgba(255,176,46,.25);transform:translate(-2px,-2px)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,176,46,.16);transform:translateY(101%);transition:transform .32s cubic-bezier(.16,1,.3,1)}
+.btn:hover::after,.btn:focus-visible::after{transform:none}
+.btn.p::after{background:rgba(29,20,5,.14)}
+#vsite.cp-in{animation:cp-panel .38s cubic-bezier(.16,1,.3,1) both}
+main.cp-in{animation:cp-panel-back .38s cubic-bezier(.16,1,.3,1) both}
+@keyframes cp-panel{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+@keyframes cp-panel-back{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+.toast{transform:translate(-50%,16px);transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+.toast.on{transform:translate(-50%,0)}
+.dz{transition:border-color .15s,transform .3s cubic-bezier(.16,1,.3,1),background-color .2s}
+body.drag .dz{transform:scale(1.015);background:rgba(255,176,46,.06)}
+.flist>*{animation:entra .4s cubic-bezier(.16,1,.3,1) both}
+.status.cp-flip{animation:cp-flip .45s cubic-bezier(.16,1,.3,1)}
+@keyframes cp-flip{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.logo svg{transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.logo:hover svg{transform:scale(1.12) rotate(-4deg)}
+@media (prefers-reduced-motion:reduce){.cp-caret{animation:none}}
 </style>
 </head>
 <body>
@@ -99,7 +130,7 @@ body.drag::after{content:'Solte a pasta aqui 📁';position:fixed;inset:0;backgr
 </header>
 
 <main id="ved">
-  <h1>Cole o HTML, veja o site.</h1>
+  <h1 aria-label="Cole o HTML, veja o site."><span aria-hidden="true"><span class="cp-word" style="--i:0"><span>Cole&nbsp;</span></span><span class="cp-word" style="--i:1"><span>o&nbsp;</span></span><span class="cp-word" style="--i:2"><span>HTML,&nbsp;</span></span><span class="cp-word" style="--i:3"><span>veja&nbsp;</span></span><span class="cp-word" style="--i:4"><span>o&nbsp;</span></span><span class="cp-word" style="--i:5"><span>site.</span></span><span class="cp-caret"></span></span></h1>
   <p class="sub">Ou carregue a <b>pasta do seu projeto</b> e ele renderiza com estrutura de verdade (css/, js/, img/…). Tudo fica só no seu navegador.</p>
 
   <div class="box">
@@ -206,7 +237,7 @@ async function gravar(pares){
 /* ── editor ⇄ site ── */
 function verEditor(){$('#ved').hidden=false;$('#vsite').hidden=true;$('#b-editar').hidden=true;}
 function verSite(txt){
- $('#ved').hidden=true;$('#vsite').hidden=false;$('#b-editar').hidden=false;
+ $('#ved').hidden=true;$('#vsite').hidden=false;$('#b-editar').hidden=false;const v=$('#vsite');v.classList.remove('cp-in');void v.offsetWidth;v.classList.add('cp-in');
  const f=$('#frame');
  if(txt){
   f.removeAttribute('src');f.removeAttribute('srcdoc');
@@ -215,6 +246,7 @@ function verSite(txt){
  else{f.removeAttribute('srcdoc');f.removeAttribute('src');f.src=CP.url('index.html')+'?t='+Date.now();}
 }
 function status(){
+ const _st=$('#st');_st.classList.remove('cp-flip');void _st.offsetWidth;_st.classList.add('cp-flip');
  $('#st').textContent=!MODE?'nada carregado':(MODE==='paste'?'html colado · salvo no navegador':'pasta · '+FILES.length+' arquivos');
 }
 
@@ -297,6 +329,8 @@ $('#b-pasta').onclick=()=>$('#inp').click();
 $('#inp').onchange=e=>{const p=deInput(e.target.files);if(!p.length)return toast('não consegui ler a pasta (nesse navegador só dá colar mesmo)');carregarPasta(p);e.target.value='';};
 $('#b-limpar').onclick=limpar;
 $('#b-editar').onclick=verEditor;
+/* retorno ao editor: deslize curto via observer (sem tocar nas funções de troca) */
+new MutationObserver(()=>{const m=$('#ved');if(!m.hidden){m.classList.remove('cp-in');void m.offsetWidth;m.classList.add('cp-in')}}).observe($('#ved'),{attributes:true,attributeFilter:['hidden']});
 document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
 document.addEventListener('drop',async e=>{
