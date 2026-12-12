@@ -1,6 +1,10 @@
-# 👁️ CodePreview
+[Português (BR)](README.pt-BR.md)
+
+# CodePreview
 
 [![ci](https://github.com/lucasgabrieldevgg/codepreview/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/codepreview/actions/workflows/ci.yml)
+
+**Live:** https://lucasgabrieldevgg.github.io/codepreview/
 
 **Paste your HTML, see the site.** Or load your project folder and see it rendered **with real structure** — `css/`, `js/`, `img/`, relative paths, just like the real site.
 
@@ -32,4 +36,8 @@ A dev tool wears a dev typeface: **JetBrains Mono** end to end, solid phosphor a
 
 Open: **https://lucasgabrieldevgg.github.io/codepreview/**
 
-Made by [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg) 💜
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+Made by [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg)

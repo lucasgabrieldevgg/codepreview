@@ -1,4 +1,6 @@
-# 👁️ CodePreview
+[English](README.md)
+
+# CodePreview
 
 [![ci](https://github.com/lucasgabrieldevgg/codepreview/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/codepreview/actions/workflows/ci.yml)
 
@@ -32,4 +34,8 @@ npm install && npm test
 
 Ferramenta de dev veste tipografia de dev: **JetBrains Mono** de ponta a ponta, âmbar sólido (`#ffb02e`) sobre preto quente, sombras duras deslocadas e uma scanline sutil de CRT. Nada de Inter, gradiente ou coisa piscando.
 
-Feito por [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg) 💜
+## Licença
+
+MIT — veja [LICENSE](LICENSE).
+
+Feito por [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg)
