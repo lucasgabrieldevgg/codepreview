@@ -2,9 +2,9 @@
 
 # CodePreview
 
-[![ci](https://github.com/lucasgabrieldevgg/codepreview/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/codepreview/actions/workflows/ci.yml)
+[![ci](https://github.com/lucsdevgg/codepreview/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/codepreview/actions/workflows/ci.yml)
 
-**Live:** https://lucasgabrieldevgg.github.io/codepreview/
+**Live:** https://lucsdevgg.github.io/codepreview/
 
 **Paste your HTML, see the site.** Or load your project folder and see it rendered **with real structure** — `css/`, `js/`, `img/`, relative paths, just like the real site.
 
@@ -34,10 +34,10 @@ npm install && npm test
 
 A dev tool wears a dev typeface: **JetBrains Mono** end to end, solid phosphor amber (`#ffb02e`) on warm black, hard offset shadows, a subtle CRT scanline. No Inter, no gradients, no blinking.
 
-Open: **https://lucasgabrieldevgg.github.io/codepreview/**
+Open: **https://lucsdevgg.github.io/codepreview/**
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
 
-Made by [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg)
+Made by [lucsdevgg](https://github.com/lucsdevgg)

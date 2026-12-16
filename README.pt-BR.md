@@ -2,7 +2,7 @@
 
 # CodePreview
 
-[![ci](https://github.com/lucasgabrieldevgg/codepreview/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/codepreview/actions/workflows/ci.yml)
+[![ci](https://github.com/lucsdevgg/codepreview/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/codepreview/actions/workflows/ci.yml)
 
 **Cole o HTML, veja o site.** Ou carregue a pasta do seu projeto e veja ele renderizado **com estrutura de verdade** — `css/`, `js/`, `img/`, caminhos relativos, tudo como no site real.
 
@@ -20,7 +20,7 @@ Um **mini-servidor dentro do navegador** (Service Worker + Cache API) serve seus
 
 Limites honestos: é para sites **estáticos** (html/css/js/imagens/fontes). Projeto com build (npm/React sem `dist` pronto) ou backend não renderiza.
 
-Abra: **https://lucasgabrieldevgg.github.io/codepreview/**
+Abra: **https://lucsdevgg.github.io/codepreview/**
 
 ## Desenvolvimento
 
@@ -38,4 +38,4 @@ Ferramenta de dev veste tipografia de dev: **JetBrains Mono** de ponta a ponta, 
 
 MIT — veja [LICENSE](LICENSE).
 
-Feito por [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg)
+Feito por [lucsdevgg](https://github.com/lucsdevgg)
