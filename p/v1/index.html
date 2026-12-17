@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>CodePreview — quase lá</title>
+<title>CodePreview — almost there</title>
 <style>
 body{background:#100e0a;color:#f2e8d5;font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px;box-sizing:border-box;text-align:center}
 .c{max-width:520px}
@@ -18,20 +18,33 @@ a,button{color:#1d1405;background:#ffb02e;border:1.5px solid #ffb02e;text-decora
 </head>
 <body>
 <div class="c">
-  <h1>👀 Esse endereço é interno do preview</h1>
-  <p>O CodePreview monta o site num "servidor imaginário" dentro do navegador. Se você tá vendo isso, o site não foi montado (ou a página do app estava velha na memória).</p>
+  <h1 id="t-h1">👀 This address is internal to the preview</h1>
+  <p id="t-p">CodePreview builds your site in an "imaginary server" inside the browser. If you're seeing this, the site wasn't built (or the app page was stale in memory).</p>
   <ol>
-    <li>Vá na aba do <b>CodePreview</b></li>
-    <li>Aperte <kbd>Ctrl</kbd>+<kbd>F5</kbd> (recarga dura)</li>
-    <li>Cole o HTML / carregue a pasta e clique <b>▶ Ver site</b></li>
+    <li id="t-li1">Go to the <b>CodePreview</b> tab</li>
+    <li id="t-li2">Press <kbd>Ctrl</kbd>+<kbd>F5</kbd> (hard reload)</li>
+    <li id="t-li3">Paste the HTML / load the folder and click <b>▶ View site</b></li>
   </ol>
-  <a href="/codepreview/">Abrir o CodePreview</a>
+  <br><a id="t-open" href="../../">Open CodePreview</a>
   <div id="sw"></div>
 </div>
 <script>
+/* English is the original; pt-BR follows the app choice (codepreview-lang). */
+var PT = false;
+try { PT = localStorage.getItem('codepreview-lang') === 'pt-BR'; } catch (e) {}
+if (PT) {
+  document.documentElement.lang = 'pt-BR';
+  document.title = 'CodePreview — quase lá';
+  document.getElementById('t-h1').textContent = '👀 Esse endereço é interno do preview';
+  document.getElementById('t-p').textContent = 'O CodePreview monta o site num "servidor imaginário" dentro do navegador. Se você tá vendo isso, o site não foi montado (ou a página do app estava velha na memória).';
+  document.getElementById('t-li1').innerHTML = 'Vá na aba do <b>CodePreview</b>';
+  document.getElementById('t-li2').innerHTML = 'Aperte <kbd>Ctrl</kbd>+<kbd>F5</kbd> (recarga dura)';
+  document.getElementById('t-li3').innerHTML = 'Cole o HTML / carregue a pasta e clique <b>▶ Ver site</b>';
+  document.getElementById('t-open').textContent = 'Abrir o CodePreview';
+}
 navigator.serviceWorker&&navigator.serviceWorker.getRegistration().then(r=>{
-  document.getElementById('sw').textContent=r?('servidor interno: '+(r.active?'ativo ✅':'instalando…')):'servidor interno: não suportado/bloqueado neste navegador';
-}).catch(()=>{document.getElementById('sw').textContent='servidor interno: erro ao consultar';});
+  document.getElementById('sw').textContent=r?((PT?'servidor interno: ':'internal server: ')+(r.active?(PT?'ativo ✅':'active ✅'):(PT?'instalando…':'installing…'))):(PT?'servidor interno: não suportado/bloqueado neste navegador':'internal server: not supported/blocked in this browser');
+}).catch(()=>{document.getElementById('sw').textContent=PT?'servidor interno: erro ao consultar':'internal server: error while checking';});
 </script>
 </body>
 </html>

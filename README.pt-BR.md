@@ -13,6 +13,7 @@
 
 - ✏️ No site aberto, o **✏️ Editar** volta pra caixa sem perder nada
 - 💾 Projeto único, **salvo no navegador** — fechou, abriu, continua lá
+- 🌐 O **inglês é o original** — o seletor 🌐 no topo muda pra **Português (BR)** e lembra da sua escolha
 - 🧹 Pula `node_modules` e `.git` automaticamente · até ~40 MB · arquivos até 8 MB
 
 ## Como a pasta renderiza de verdade
@@ -28,7 +29,7 @@ Abra: **https://lucsdevgg.github.io/codepreview/**
 npm install && npm test
 ```
 
-**45 checks** (jsdom, sem rede) em cima do **CP-CORE** (funções puras): mapa de MIME, pular `node_modules`/`.git`, escolha do índice (raiz `index.html` → sub-index mais raso → primeiro `.html`), plano de carga 8 MB/40 MB — mais boot do app com iframe sandbox e a **guarda anti-vibe**: JetBrains Mono de ponta a ponta, zero gradiente com transição (única textura: scanline CRT de degrau duro), zero pulso infinito, zero segredo.
+**71 checks** (jsdom, sem rede) em cima do **CP-CORE** (funções puras): mapa de MIME, pular `node_modules`/`.git`, escolha do índice (raiz `index.html` → sub-index mais raso → primeiro `.html`), plano de carga 8 MB/40 MB — mais boot do app com iframe sandbox, a **guarda de i18n** (inglês original, opção pt-BR, zero português visível no modo EN, chaves de dados do projeto preservadas) e a **guarda anti-vibe**: JetBrains Mono de ponta a ponta, zero gradiente com transição (única textura: scanline CRT de degrau duro), zero pulso infinito, zero segredo.
 
 ## Identidade — MONITOR DE FÓSFORO ÂMBAR (P3)
 

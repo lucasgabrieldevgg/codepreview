@@ -1,30 +1,32 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#100e0a">
-<title>CodePreview — cole o HTML, veja o site (ou carregue a pasta)</title>
-<meta name="description" content="Cole código, veja bonito na hora — destaque de sintaxe, temas e link pra compartilhar. Grátis, direto no navegador.">
-<meta property="og:title" content="CodePreview — cole o HTML, veja o site">
-<meta property="og:description" content="Cole HTML ou carregue a pasta do projeto e veja o site renderizado com estrutura de verdade, direto no navegador.">
+<title>CodePreview — paste the HTML, see the site (or load the folder)</title>
+<meta name="description" id="m-desc" content="Paste HTML or load your project folder and see the site rendered with real structure, right in your browser. Free, no sign-up.">
+<meta property="og:title" id="m-ogt" content="CodePreview — paste the HTML, see the site">
+<meta property="og:description" id="m-ogd" content="Paste HTML or load your project folder and see the site rendered with real structure, right in your browser.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://lucasgabrieldevgg.github.io/codepreview/">
+<meta property="og:locale" id="m-ogl" content="en_US">
+<meta property="og:url" content="https://lucsdevgg.github.io/codepreview/">
+<link rel="canonical" href="https://lucsdevgg.github.io/codepreview/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23100e0a'/><path d='M4 32C13 17 23 10 32 10C41 10 51 17 60 32C51 47 41 54 32 54C23 54 13 47 4 32Z' fill='none' stroke='%23ffb02e' stroke-width='5' stroke-linejoin='round'/><circle cx='32' cy='32' r='8' fill='%23ffb02e'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* ════════ MONITOR DE FÓSFORO ÂMBAR (P3) ════════
-   ferramenta de dev = tipografia de dev: JetBrains Mono de ponta a ponta,
-   âmbar sólido (fósforo P3), sombras duras, scanline sutil de CRT.
-   Zero gradiente com transição, zero Inter, zero pulso. */
+/* ════════ AMBER PHOSPHOR MONITOR (P3) ════════
+   dev tool = dev typeface: JetBrains Mono end to end,
+   solid amber (P3 phosphor), hard shadows, subtle CRT scanline.
+   Zero gradient transitions, zero Inter, zero pulse. */
 :root{--bg:#100e0a;--bg2:#171310;--bg3:#1f1a14;--tx:#f2e8d5;--muted:#9a8b72;
   --amber:#ffb02e;--amber-ink:#1d1405;--bad:#f0604d;--ok:#3ecf8e;--line:#2b251c;
   --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-  /* piso de acabamento: superfícies do navegador na identidade */
+  /* finish floor: browser surfaces in the identity */
   ::selection{background:rgba(255,176,46,.35);color:#1d1405}
   :focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:8px}
   html{scrollbar-color:var(--line) transparent;scrollbar-width:thin}
@@ -38,7 +40,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:99;opa
 ::selection{background:var(--amber);color:var(--amber-ink)}
 button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 input,textarea{font:inherit}
-/* topo */
+/* header */
 .top{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:61px;border-bottom:1px solid var(--line);background:var(--bg2);position:sticky;top:0;z-index:10}
 .logo{display:inline-flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.02em;font-size:15px;white-space:nowrap;color:var(--amber)}
 .logo svg{flex:none}
@@ -62,24 +64,24 @@ h1{font-size:clamp(20px,3.4vw,26px);line-height:1.25;letter-spacing:-.01em;text-
 #ed:focus{border-color:var(--amber)}
 #ed:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.ou{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:14px 0;letter-spacing:.08em}
-.ou::before,.ou::after{content:'';flex:1;height:1px;background:var(--line)}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px;margin:14px 0;letter-spacing:.08em}
+.or::before,.or::after{content:'';flex:1;height:1px;background:var(--line)}
 .hint{color:var(--muted);font-size:12px}
 kbd{background:var(--bg3);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;font-size:11px}
 .dz{border:1.5px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--muted);font-size:13px;transition:border-color .15s}
 .dz:hover{border-color:var(--amber)}
 body.drag .dz,body.drag main{border-color:var(--amber)}
-body.drag::after{content:'Solte a pasta aqui 📁';position:fixed;inset:0;background:rgba(16,14,10,.92);z-index:100;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--amber)}
+body.drag::after{content:attr(data-drop-label);position:fixed;inset:0;background:rgba(16,14,10,.92);z-index:100;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--amber)}
 .flist{margin-top:10px;font-size:12px;color:var(--muted);max-height:150px;overflow:auto}
 .flist b{color:var(--tx)}
-/* site (preview) — ✏️ Editar mora no topo, ao lado do 🗑️ Limpar */
+/* site (preview) — ✏️ Edit lives in the header, next to 🗑️ Clear */
 #vsite{position:fixed;inset:0;top:61px;display:flex;flex-direction:column;background:var(--bg)}
 #frame{flex:1;border:0;width:100%;background:#fff}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--bg3);border:1.5px solid var(--amber);color:var(--tx);padding:11px 17px;border-radius:8px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:80;max-width:92vw;text-align:center}
 .toast.on{opacity:1}
-@media(max-width:600px){.top{padding:8px 12px;gap:8px}.status{display:none}.logo{flex:1}.box{padding:14px}.row .btn{flex:1;justify-content:center}.hint{flex-basis:100%}}
+@media(max-width:600px){.top{padding:8px 12px;gap:8px}.status{display:none}.logo{flex:1;font-size:14px}.top .btn{padding:10px 10px;font-size:12px}.box{padding:14px}.row .btn{flex:1;justify-content:center}.hint{flex-basis:100%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-/* entrada: as caixas sobem em cascata curta, uma vez só */
+/* entrance: boxes rise in a short cascade, once */
 @media (prefers-reduced-motion:no-preference){
   main>*{animation:entra .5s cubic-bezier(.16,1,.3,1) both}
   main>*:nth-child(2){animation-delay:.06s}
@@ -89,10 +91,10 @@ body.drag::after{content:'Solte a pasta aqui 📁';position:fixed;inset:0;backgr
 }
 @keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* ===== Assinatura de movimento CodePreview: "fósforo preciso" =====
-   Ferramenta: motion contido — título com caret de terminal, painéis
-   que trocam com deslize curto, foco que acende a caixa, toast que
-   sobe. Só transform/opacity; reduced-motion desliga o espetáculo. */
+/* ===== CodePreview motion signature: "precise phosphor" =====
+   A tool: restrained motion — title with a terminal caret, panels
+   swapping with a short slide, focus lighting the box, toast
+   rising. Transform/opacity only; reduced-motion kills the show. */
 h1{font-size:clamp(26px,4.6vw,40px);letter-spacing:-.02em}
 .cp-caret{display:inline-block;width:.55em;height:1em;margin-left:.12em;vertical-align:-.12em;background:var(--amber);animation:cp-blink 1.1s steps(1) 6}
 @keyframes cp-blink{50%{opacity:0}}
@@ -119,54 +121,56 @@ body.drag .dz{transform:scale(1.015);background:rgba(255,176,46,.06)}
 .logo svg{transition:transform .4s cubic-bezier(.16,1,.3,1)}
 .logo:hover svg{transform:scale(1.12) rotate(-4deg)}
 @media (prefers-reduced-motion:reduce){.cp-caret{animation:none}}
+
 </style>
-<!-- causa-raiz 20261212b: sem gate JS universal (fx-wait removido) — loops de assinatura rodam desde o primeiro paint, mesmo se rAF/timer/JS falhar; entrada usa animation-delay; prefers-reduced-motion continua desligando. -->
+<!-- root-cause 20261212b: no universal JS gate (fx-wait removed) — signature loops run from first paint, even if rAF/timer/JS fails; entrance uses animation-delay; prefers-reduced-motion still turns it off. -->
 </head>
-<body>
+<body data-drop-label="Drop the project folder here 📁">
 <header class="top">
   <span class="logo"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d1405"/><path d="M4 32C13 17 23 10 32 10C41 10 51 17 60 32C51 47 41 54 32 54C23 54 13 47 4 32Z" fill="none" stroke="#ffb02e" stroke-width="5" stroke-linejoin="round"/><circle cx="32" cy="32" r="8" fill="#ffb02e"/></svg>CodePreview</span>
-  <span class="status" id="st" role="status" aria-live="polite">nada carregado</span>
-  <button class="btn g" id="b-editar" hidden>✏️ Editar</button>
-  <button class="btn d" id="b-limpar">🗑️ Limpar site</button>
+  <span class="status" id="st" role="status" aria-live="polite">nothing loaded</span>
+  <button class="btn g" id="b-edit" data-i18n="edit" hidden>✏️ Edit</button>
+  <button class="btn g" id="b-lang" aria-label="Language: English. Switch to Portuguese (Brazil)">🌐 EN</button>
+  <button class="btn d" id="b-clear" data-i18n="clear">🗑️ Clear site</button>
 </header>
 
 <main id="ved">
-  <h1 aria-label="Cole o HTML, veja o site."><span aria-hidden="true"><span class="cp-word" style="--i:0"><span>Cole&nbsp;</span></span><span class="cp-word" style="--i:1"><span>o&nbsp;</span></span><span class="cp-word" style="--i:2"><span>HTML,&nbsp;</span></span><span class="cp-word" style="--i:3"><span>veja&nbsp;</span></span><span class="cp-word" style="--i:4"><span>o&nbsp;</span></span><span class="cp-word" style="--i:5"><span>site.</span></span><span class="cp-caret"></span></span></h1>
-  <p class="sub">Ou carregue a <b>pasta do seu projeto</b> e ele renderiza com estrutura de verdade (css/, js/, img/…). Tudo fica só no seu navegador.</p>
+  <h1 id="h1" aria-label="Paste the HTML, see the site."><span aria-hidden="true"><span class="cp-word" style="--i:0"><span>Paste&nbsp;</span></span><span class="cp-word" style="--i:1"><span>the&nbsp;</span></span><span class="cp-word" style="--i:2"><span>HTML,&nbsp;</span></span><span class="cp-word" style="--i:3"><span>see&nbsp;</span></span><span class="cp-word" style="--i:4"><span>the&nbsp;</span></span><span class="cp-word" style="--i:5"><span>site.</span></span><span class="cp-caret"></span></span></h1>
+  <p class="sub" data-i18n-html="sub">Or load your <b>project folder</b> and it renders with real structure (css/, js/, img/…). Everything stays in your browser.</p>
 
   <div class="box">
-    <label class="hint" for="ed" style="display:block;margin-bottom:8px">Seu HTML</label>
+    <label class="hint" for="ed" style="display:block;margin-bottom:8px" data-i18n="yourHtml">Your HTML</label>
       <textarea id="ed" spellcheck="false" aria-describedby="ed-hint" placeholder="&lt;!DOCTYPE html&gt;
 &lt;html&gt;
-  …cole seu site inteiro aqui…
+  …paste your whole site here…
 &lt;/html&gt;"></textarea>
     <div class="row">
-      <button class="btn p" id="b-ver">▶ Ver site</button>
-      <span class="hint" id="ed-hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> também funciona · salva sozinho no navegador</span>
+      <button class="btn p" id="b-view" data-i18n="view">▶ View site</button>
+      <span class="hint" id="ed-hint" data-i18n-html="hint"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> works too · saves automatically in your browser</span>
     </div>
   </div>
 
-  <div class="ou">ou carregue a pasta</div>
+  <div class="or" data-i18n="orFolder">or load the folder</div>
 
   <div class="box">
-    <button class="btn g" id="b-pasta">📁 Carregar pasta do projeto</button>
-    <span class="hint">índice usado: <b>index.html</b> (ou o primeiro .html) · pula <code>node_modules</code> e <code>.git</code> · até ~40 MB</span>
+    <button class="btn g" id="b-folder" data-i18n="folderBtn">📁 Load project folder</button>
+    <span class="hint" data-i18n-html="folderHint">index used: <b>index.html</b> (or the first .html) · skips <code>node_modules</code> and <code>.git</code> · up to ~40 MB</span>
     <input type="file" id="inp" webkitdirectory hidden>
     <div class="flist" id="flist"></div>
   </div>
 
-  <div class="dz" id="dz" role="note">💡 dica: arraste a pasta do projeto pra cá direto</div>
+  <div class="dz" id="dz" role="note" data-i18n="dropTip">💡 tip: drag the project folder straight in here</div>
 </main>
 
 <div id="vsite" hidden>
-  <iframe id="frame" title="preview do site" sandbox="allow-scripts allow-forms allow-popups allow-modals"></iframe>
+  <iframe id="frame" title="site preview" sandbox="allow-scripts allow-forms allow-popups allow-modals"></iframe>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 'use strict';
-/* ════════ CP-CORE (funções puras — testadas em node) ════════ */
+/* ════════ CP-CORE (pure functions — tested in node) ════════ */
 const CP={
  BASE(){return location.pathname.replace(/[^/]*$/,'')},
  PROOT(){return CP.BASE()+'p/v1/'},
@@ -176,38 +180,137 @@ const CP={
  SKIP:['node_modules/','.git/'],
  skip(p){const n=p.toLowerCase();return CP.SKIP.some(s=>n.indexOf(s)>=0)},
  MAX1:8*1024*1024, MAXT:40*1024*1024,
- /* índice: index.html na raiz > qualquer index.html > primeiro .html */
- idxDe(list){
+ /* index: root index.html > any index.html > first .html */
+ pickIndex(list){
   const nx=list.find(x=>x.path.toLowerCase()==='index.html');
   if(nx)return nx.path;
   const sub=list.filter(x=>x.path.toLowerCase().endsWith('/index.html')).sort((a,b)=>(a.path.split('/').length-b.path.split('/').length)||(a.path.length-b.path.length))[0];
   if(sub)return sub.path;
   return (list.find(x=>/\.html?$/i.test(x.path))||{}).path;
  },
- plan(pares){
-  const list=[],erros=[];let total=0;
-  for(const {path,file} of pares){
-   if(file.size>CP.MAX1){erros.push(path+' (arquivo >8 MB)');continue;}
-   if(total+file.size>CP.MAXT){erros.push(path+' (passou de 40 MB no total)');continue;}
+ plan(pairs){
+  const list=[],errors=[];let total=0;
+  for(const {path,file} of pairs){
+   if(file.size>CP.MAX1){errors.push(path+' (>8 MB)');continue;}
+   if(total+file.size>CP.MAXT){errors.push(path+' (>40 MB total)');continue;}
    total+=file.size;list.push({path,file});
   }
-  const index=CP.idxDe(list);
-  return {ok:list.length>0&&!!index,list,total,erros,index};
+  const index=CP.pickIndex(list);
+  return {ok:list.length>0&&!!index,list,total,errors,index};
  },
 };
 /*CP-END*/
 
 const $=s=>document.querySelector(s);
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+
+/* ════════ i18n — English is the original; pt-BR is an option ════════
+   Choice persists in localStorage 'codepreview-lang'. Project data
+   (cp_mode / cp_html / cp_files / cache cp-v1) is language-independent. */
+const I18N={
+ en:{
+  metaTitle:'CodePreview — paste the HTML, see the site (or load the folder)',
+  metaDesc:'Paste HTML or load your project folder and see the site rendered with real structure, right in your browser. Free, no sign-up.',
+  ogTitle:'CodePreview — paste the HTML, see the site',
+  ogDesc:'Paste HTML or load your project folder and see the site rendered with real structure, right in your browser.',
+  ogLocale:'en_US',
+  statusEmpty:'nothing loaded',
+  statusPaste:'pasted HTML · saved in your browser',
+  statusFolder:'folder · {n} files',
+  edit:'✏️ Edit', clear:'🗑️ Clear site', clearConfirm:'⚠️ sure? click again',
+  langBtn:'🌐 EN', langAria:'Language: English. Switch to Portuguese (Brazil)',
+  langToast:'🌐 Language: English',
+  h1:'Paste the HTML, see the site.',
+  sub:'Or load your <b>project folder</b> and it renders with real structure (css/, js/, img/…). Everything stays in your browser.',
+  yourHtml:'Your HTML',
+  placeholder:'<!DOCTYPE html>\n<html>\n  …paste your whole site here…\n</html>',
+  view:'▶ View site',
+  hint:'<kbd>Ctrl</kbd>+<kbd>Enter</kbd> works too · saves automatically in your browser',
+  orFolder:'or load the folder',
+  folderBtn:'📁 Load project folder',
+  folderHint:'index used: <b>index.html</b> (or the first .html) · skips <code>node_modules</code> and <code>.git</code> · up to ~40 MB',
+  dropTip:'💡 tip: drag the project folder straight in here',
+  dropOverlay:'Drop the project folder here 📁',
+  frameTitle:'site preview',
+  pasteFirst:'paste your HTML first 🙂',
+  noHtml:'no .html found in that folder 🤔',
+  emptyFolder:'that folder is empty (or only node_modules/.git)',
+  skipped:'⚠️ skipped: ',
+  folderBlocked:'this browser blocked folder mode 🙁 — paste the HTML here, it works just the same',
+  opening:'📁 {n} files · opening {index}',
+  cleared:'🧼 all clear — just paste again',
+  cantReadFolder:"couldn't read that folder (in this browser, pasting is the way)",
+  dropFolder:'drop the project folder (or an .html file)',
+  cantReadDrop:"couldn't read what you dropped 🤔",
+  savedGone:"the saved project didn't survive the browser cleanup — load the folder again 😉",
+ },
+ 'pt-BR':{
+  metaTitle:'CodePreview — cole o HTML, veja o site (ou carregue a pasta)',
+  metaDesc:'Cole HTML ou carregue a pasta do projeto e veja o site renderizado com estrutura de verdade, direto no navegador. Grátis, sem cadastro.',
+  ogTitle:'CodePreview — cole o HTML, veja o site',
+  ogDesc:'Cole HTML ou carregue a pasta do projeto e veja o site renderizado com estrutura de verdade, direto no navegador.',
+  ogLocale:'pt_BR',
+  statusEmpty:'nada carregado',
+  statusPaste:'html colado · salvo no navegador',
+  statusFolder:'pasta · {n} arquivos',
+  edit:'✏️ Editar', clear:'🗑️ Limpar site', clearConfirm:'⚠️ tem certeza? clique de novo',
+  langBtn:'🌐 PT-BR', langAria:'Idioma: português (Brasil). Mudar para inglês',
+  langToast:'🌐 Idioma: português (Brasil)',
+  h1:'Cole o HTML, veja o site.',
+  sub:'Ou carregue a <b>pasta do seu projeto</b> e ele renderiza com estrutura de verdade (css/, js/, img/…). Tudo fica só no seu navegador.',
+  yourHtml:'Seu HTML',
+  placeholder:'<!DOCTYPE html>\n<html>\n  …cole seu site inteiro aqui…\n</html>',
+  view:'▶ Ver site',
+  hint:'<kbd>Ctrl</kbd>+<kbd>Enter</kbd> também funciona · salva sozinho no navegador',
+  orFolder:'ou carregue a pasta',
+  folderBtn:'📁 Carregar pasta do projeto',
+  folderHint:'índice usado: <b>index.html</b> (ou o primeiro .html) · pula <code>node_modules</code> e <code>.git</code> · até ~40 MB',
+  dropTip:'💡 dica: arraste a pasta do projeto pra cá direto',
+  dropOverlay:'Solte a pasta aqui 📁',
+  frameTitle:'preview do site',
+  pasteFirst:'cola seu HTML primeiro 🙂',
+  noHtml:'não achei nenhum .html na pasta 🤔',
+  emptyFolder:'a pasta tá vazia (ou só com node_modules/.git)',
+  skipped:'⚠️ pulados: ',
+  folderBlocked:'esse navegador bloqueou o modo pasta 🙁 — cola o HTML aqui que funciona igual',
+  opening:'📁 {n} arquivos · abrindo {index}',
+  cleared:'🧼 tudo limpo — é só colar de novo',
+  cantReadFolder:'não consegui ler a pasta (nesse navegador só dá colar mesmo)',
+  dropFolder:'solte a pasta do projeto (ou um .html)',
+  cantReadDrop:'não rolou ler o que soltou 🤔',
+  savedGone:'o projeto salvo não sobreviveu à limpeza do navegador — carrega a pasta de novo 😉',
+ },
+};
+let LANG=LS.get('codepreview-lang')==='pt-BR'?'pt-BR':'en';
+function t(k,vars){let s=(I18N[LANG]&&I18N[LANG][k])||I18N.en[k]||k;if(vars)for(const v in vars)s=s.replace('{'+v+'}',vars[v]);return s}
+function applyLang(){
+ document.documentElement.lang=LANG;
+ document.title=t('metaTitle');
+ $('#m-desc').setAttribute('content',t('metaDesc'));
+ $('#m-ogt').setAttribute('content',t('ogTitle'));
+ $('#m-ogd').setAttribute('content',t('ogDesc'));
+ $('#m-ogl').setAttribute('content',t('ogLocale'));
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+ document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=t(el.dataset.i18nHtml)});
+ const h1=$('#h1');h1.setAttribute('aria-label',t('h1'));
+ h1.innerHTML='<span aria-hidden="true">'+t('h1').split(' ').map((w,i)=>'<span class="cp-word" style="--i:'+i+'"><span>'+w+'&nbsp;</span></span>').join('')+'<span class="cp-caret"></span></span>';
+ $('#ed').placeholder=t('placeholder');
+ $('#frame').title=t('frameTitle');
+ const bl=$('#b-lang');bl.textContent=t('langBtn');bl.setAttribute('aria-label',t('langAria'));
+ document.body.dataset.dropLabel=t('dropOverlay');
+ if(ARM)$('#b-clear').textContent=t('clearConfirm');
+ renderStatus();
+}
+
 let MODE=LS.get('cp_mode')||''; // '' | 'paste' | 'folder'
-let FILES=[]; // modo pasta: [{path}]
+let FILES=[]; // folder mode: [{path}]
 let ARM=false,ARM_T=null;
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),3600)}
+function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(el._h);el._h=setTimeout(()=>el.classList.remove('on'),3600)}
 const CACHE='cp-v1';
 async function cache(){return caches.open(CACHE)}
 
-/* ── sw: só navega quando o servidor interno CONTROLA a página ── */
-async function swControlando(){
+/* ── sw: only navigate when the internal server CONTROLS the page ── */
+async function swControlling(){
  if(!('serviceWorker' in navigator))return false;
  try{
   if(!navigator.serviceWorker.controller)await navigator.serviceWorker.register('./sw.js?v=20261212b');
@@ -222,13 +325,13 @@ async function swControlando(){
  }catch(e){return false}
 }
 
-/* ── grava projeto no cache ── */
-async function gravar(pares){
+/* ── write project into the cache ── */
+async function writeProject(pairs){
  const c=await cache();
- // limpa projeto antigo
+ // clear the old project
  const keys=await c.keys();
  await Promise.all(keys.filter(r=>r.url.includes(CP.PROOT())).map(r=>c.delete(r)));
- for(const {path,file,text} of pares){
+ for(const {path,file,text} of pairs){
   const res=file?new Response(file,{headers:{'Content-Type':CP.mime(path)}})
                :new Response(text,{headers:{'Content-Type':'text/html; charset=utf-8'}});
   await c.put(CP.url(path),res);
@@ -236,86 +339,86 @@ async function gravar(pares){
 }
 
 /* ── editor ⇄ site ── */
-function verEditor(){$('#ved').hidden=false;$('#vsite').hidden=true;$('#b-editar').hidden=true;}
-function verSite(txt){
- $('#ved').hidden=true;$('#vsite').hidden=false;$('#b-editar').hidden=false;const v=$('#vsite');v.classList.remove('cp-in');void v.offsetWidth;v.classList.add('cp-in');
+function showEditor(){$('#ved').hidden=false;$('#vsite').hidden=true;$('#b-edit').hidden=true;}
+function showSite(txt){
+ $('#ved').hidden=true;$('#vsite').hidden=false;$('#b-edit').hidden=false;const v=$('#vsite');v.classList.remove('cp-in');void v.offsetWidth;v.classList.add('cp-in');
  const f=$('#frame');
  if(txt){
   f.removeAttribute('src');f.removeAttribute('srcdoc');
-  f.srcdoc=txt; /* remove+set garante recarga mesmo com o MESMO texto (setar valor igual não dispara reload) */
+  f.srcdoc=txt; /* remove+set guarantees a reload even with the SAME text (setting an equal value does not reload) */
  }
  else{f.removeAttribute('srcdoc');f.removeAttribute('src');f.src=CP.url('index.html')+'?t='+Date.now();}
 }
-function status(){
- const _st=$('#st');_st.classList.remove('cp-flip');void _st.offsetWidth;_st.classList.add('cp-flip');
- $('#st').textContent=!MODE?'nada carregado':(MODE==='paste'?'html colado · salvo no navegador':'pasta · '+FILES.length+' arquivos');
+function renderStatus(){
+ const st=$('#st');st.classList.remove('cp-flip');void st.offsetWidth;st.classList.add('cp-flip');
+ st.textContent=!MODE?t('statusEmpty'):(MODE==='paste'?t('statusPaste'):t('statusFolder',{n:FILES.length}));
 }
 
-/* ── ações ── */
-function verDoColado(){
+/* ── actions ── */
+function viewPasted(){
  const txt=$('#ed').value;
- if(!txt.trim())return toast('cola seu HTML primeiro 🙂');
+ if(!txt.trim())return toast(t('pasteFirst'));
  MODE='paste';LS.set('cp_mode','paste');LS.set('cp_html',txt);
- status();verSite(txt); // modo direto: roda na hora, sem servidor interno — 404 é impossível
+ renderStatus();showSite(txt); // direct mode: runs instantly, no internal server — a 404 is impossible
 }
-async function carregarPasta(pares){
- const plan=CP.plan(pares);
- if(!plan.ok)return toast(plan.list.length?'não achei nenhum .html na pasta 🤔':'a pasta tá vazia (ou só com node_modules/.git)');
- if(plan.erros.length)toast('⚠️ pulados: '+plan.erros.slice(0,2).join(', ')+(plan.erros.length>2?'…':''));
- if(!(await swControlando())){verEditor();return toast('esse navegador bloqueou o modo pasta 🙁 — cola o HTML aqui que funciona igual');}
- await gravar(plan.list);
+async function loadFolder(pairs){
+ const plan=CP.plan(pairs);
+ if(!plan.ok)return toast(plan.list.length?t('noHtml'):t('emptyFolder'));
+ if(plan.errors.length)toast(t('skipped')+plan.errors.slice(0,2).join(', ')+(plan.errors.length>2?'…':''));
+ if(!(await swControlling())){showEditor();return toast(t('folderBlocked'));}
+ await writeProject(plan.list);
  MODE='folder';FILES=plan.list.map(x=>({path:x.path}));
  LS.set('cp_mode','folder');LS.set('cp_files',JSON.stringify(FILES));
  LS.del('cp_html');
- status();toast('📁 '+plan.list.length+' arquivos · abrindo '+CP.idxDe(plan.list));
- verSite();
+ renderStatus();toast(t('opening',{n:plan.list.length,index:CP.pickIndex(plan.list)}));
+ showSite();
 }
-async function limpar(){
- const b=$('#b-limpar');
+async function clearAll(){
+ const b=$('#b-clear');
  if(!ARM){
-  ARM=true;b.classList.add('arm');b.textContent='⚠️ tem certeza? clique de novo';
-  clearTimeout(ARM_T);ARM_T=setTimeout(()=>{ARM=false;b.classList.remove('arm');b.textContent='🗑️ Limpar site'},5000);
+  ARM=true;b.classList.add('arm');b.textContent=t('clearConfirm');
+  clearTimeout(ARM_T);ARM_T=setTimeout(()=>{ARM=false;b.classList.remove('arm');b.textContent=t('clear')},5000);
   return;
  }
- ARM=false;clearTimeout(ARM_T);b.classList.remove('arm');b.textContent='🗑️ Limpar site';
+ ARM=false;clearTimeout(ARM_T);b.classList.remove('arm');b.textContent=t('clear');
  const c=await cache();const keys=await c.keys();
  await Promise.all(keys.filter(r=>r.url.includes(CP.PROOT())).map(r=>c.delete(r)));
  ['cp_mode','cp_html','cp_files'].forEach(k=>LS.del(k));
  MODE='';FILES=[];
  $('#ed').value='';$('#flist').innerHTML='';
  $('#frame').removeAttribute('srcdoc');$('#frame').src='about:blank';
- status();verEditor();toast('🧼 tudo limpo — é só colar de novo');
+ renderStatus();showEditor();toast(t('cleared'));
 }
 
-/* ── pasta → pares (input + drag&drop) ── */
-function deInput(files){
- const pares=[];
+/* ── folder → pairs (input + drag&drop) ── */
+function fromInput(files){
+ const pairs=[];
  for(const f of files){
-  const p=(f.webkitRelativePath||f.name).replace(/^[^/]+\//,''); // tira o nome da pasta-raiz
+  const p=(f.webkitRelativePath||f.name).replace(/^[^/]+\//,''); // strip the root folder name
   if(!p||CP.skip(p))continue;
-  pares.push({path:p,file:f});
+  pairs.push({path:p,file:f});
  }
- return pares;
+ return pairs;
 }
-async function deDrop(dt){
- const itens=[...(dt.items||[])];
- const entrada=itens.find(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()&&i.webkitGetAsEntry().isDirectory);
- if(entrada){
-  const raiz=entrada.webkitGetAsEntry(),pares=[];
-  const anda=(entry,base)=>new Promise(res=>{
-   if(entry.isFile)entry.file(f=>{pares.push({path:base+entry.name,file:f});res();},()=>res());
+async function fromDrop(dt){
+ const items=[...(dt.items||[])];
+ const entryItem=items.find(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()&&i.webkitGetAsEntry().isDirectory);
+ if(entryItem){
+  const rootEntry=entryItem.webkitGetAsEntry(),pairs=[];
+  const walk=(entry,base)=>new Promise(res=>{
+   if(entry.isFile)entry.file(f=>{pairs.push({path:base+entry.name,file:f});res();},()=>res());
    else if(entry.isDirectory){
-    const leitor=entry.createReader();
-    const ler=()=>leitor.readEntries(async ents=>{
+    const reader=entry.createReader();
+    const read=()=>reader.readEntries(async ents=>{
      if(!ents.length)return res();
-     for(const e2 of ents)if(!CP.skip(base+entry.name+'/'+e2.name))await anda(e2,base+entry.name+'/');
-     ler();
+     for(const e2 of ents)if(!CP.skip(base+entry.name+'/'+e2.name))await walk(e2,base+entry.name+'/');
+     read();
     },()=>res());
-    ler();
+    read();
    }else res();
   });
-  await anda(raiz,'');
-  return pares.map(p=>({path:p.path.replace(/^[^/]+\//,''),file:p.file}));
+  await walk(rootEntry,'');
+  return pairs.map(p=>({path:p.path.replace(/^[^/]+\//,''),file:p.file}));
  }
  const f=dt.files&&dt.files[0];
  if(f&&/\.html?$/i.test(f.name))return [{path:'index.html',file:f}];
@@ -323,39 +426,41 @@ async function deDrop(dt){
 }
 
 /* ── binds ── */
-$('#b-ver').onclick=verDoColado;
-$('#ed').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')verDoColado()});
+$('#b-view').onclick=viewPasted;
+$('#ed').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')viewPasted()});
 let _sv;$('#ed').addEventListener('input',()=>{clearTimeout(_sv);_sv=setTimeout(()=>LS.set('cp_html',$('#ed').value),500)});
-$('#b-pasta').onclick=()=>$('#inp').click();
-$('#inp').onchange=e=>{const p=deInput(e.target.files);if(!p.length)return toast('não consegui ler a pasta (nesse navegador só dá colar mesmo)');carregarPasta(p);e.target.value='';};
-$('#b-limpar').onclick=limpar;
-$('#b-editar').onclick=verEditor;
-/* retorno ao editor: deslize curto via observer (sem tocar nas funções de troca) */
+$('#b-folder').onclick=()=>$('#inp').click();
+$('#inp').onchange=e=>{const p=fromInput(e.target.files);if(!p.length)return toast(t('cantReadFolder'));loadFolder(p);e.target.value='';};
+$('#b-clear').onclick=clearAll;
+$('#b-edit').onclick=showEditor;
+$('#b-lang').onclick=()=>{LANG=LANG==='pt-BR'?'en':'pt-BR';LS.set('codepreview-lang',LANG);applyLang();toast(t('langToast'));};
+/* back to the editor: short slide via observer (without touching the swap functions) */
 new MutationObserver(()=>{const m=$('#ved');if(!m.hidden){m.classList.remove('cp-in');void m.offsetWidth;m.classList.add('cp-in')}}).observe($('#ved'),{attributes:true,attributeFilter:['hidden']});
 document.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drag')});
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('drag')});
 document.addEventListener('drop',async e=>{
  e.preventDefault();document.body.classList.remove('drag');
- try{const p=await deDrop(e.dataTransfer);if(!p.length)return toast('solte a pasta do projeto (ou um .html)');carregarPasta(p);}catch(err){toast('não rolou ler o que soltou 🤔')}
+ try{const p=await fromDrop(e.dataTransfer);if(!p.length)return toast(t('dropFolder'));loadFolder(p);}catch(err){toast(t('cantReadDrop'))}
 });
 
-/* ── boot: restaura projeto salvo ── */
+/* ── boot: apply language, restore the saved project ── */
+applyLang();
 (async()=>{
  $('#ed').value=LS.get('cp_html')||'';
- if(MODE==='paste'){ // modo direto: nem espera servidor interno
+ if(MODE==='paste'){ // direct mode: don't even wait for the internal server
   const h=LS.get('cp_html')||'';
-  if(h.trim()){status();verSite(h);return;}
+  if(h.trim()){renderStatus();showSite(h);return;}
   MODE='';LS.del('cp_mode');
  }else if(MODE==='folder'){
   try{FILES=JSON.parse(LS.get('cp_files')||'[]')}catch(e){FILES=[]}
-  if(await swControlando()){
-   const tem=await cache().then(c=>c.match(CP.url('index.html'),{ignoreSearch:true}));
-   if(tem){status();verSite();return;}
+  if(await swControlling()){
+   const has=await cache().then(c=>c.match(CP.url('index.html'),{ignoreSearch:true}));
+   if(has){renderStatus();showSite();return;}
   }
   LS.del('cp_mode');LS.del('cp_files');MODE='';FILES=[];
-  status();toast('o projeto salvo não sobreviveu à limpeza do navegador — carrega a pasta de novo 😉');return;
+  renderStatus();toast(t('savedGone'));return;
  }
- status();
+ renderStatus();
 })();
 </script>
 <!-- ═══ fx-mobile ═══ -->
@@ -377,8 +482,8 @@ button svg,a svg,[role="button"] svg{flex:none}
 }
 </style>
 <script>
-/* reveals nunca presos: IO de threshold 0 + fallback do que esta na tela
-   (sons de interface removidos: app funcional sem hover/clique sonoro) */
+/* reveals never stuck: threshold-0 IO + on-screen fallback
+   (UI sounds removed: a working app with no hover/click audio) */
 (function(){
 function revealAll(){
   document.querySelectorAll('.reveal:not(.in),.mo-r:not(.mo-in)').forEach(function(el){
@@ -397,13 +502,13 @@ setTimeout(revealAll,2500); setTimeout(revealAll,6000);
 </script>
 
 <style>
-/* vida-visivel: assinatura viva na primeira tela (continua, sem depender de toque/rolagem) */
+/* visible-life: living signature on the first screen (continuous, no touch/scroll needed) */
 
 .cp-caret{animation-iteration-count:infinite}
 .btn.p::before{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;background:rgba(255,255,255,.5);pointer-events:none;animation-name:vv-sheen;animation-duration:3.4s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
 @keyframes vv-sheen{0%,25%{transform:translateX(-175%) skewX(-18deg)}65%,100%{transform:translateX(335%) skewX(-18deg)}}
-.logo svg{animation-name:vv-olho;animation-duration:4.8s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
-@keyframes vv-olho{0%,86%,100%{transform:scaleY(1)}92%{transform:scaleY(.12)}}
+.logo svg{animation-name:vv-eye;animation-duration:4.8s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
+@keyframes vv-eye{0%,86%,100%{transform:scaleY(1)}92%{transform:scaleY(.12)}}
 main .box{animation-name:vv-box;animation-duration:3.6s;animation-timing-function:ease-in-out;animation-iteration-count:infinite}
 @keyframes vv-box{0%,100%{box-shadow:0 0 0 0 rgba(255,176,46,0)}50%{box-shadow:0 0 0 3px rgba(255,176,46,.22),6px 6px 0 rgba(255,176,46,.12)}}
 .box{position:relative;overflow:hidden}
@@ -412,7 +517,7 @@ main .box{animation-name:vv-box;animation-duration:3.6s;animation-timing-functio
 @media (prefers-reduced-motion:reduce){.btn.p::before,.logo svg,main .box,.cp-caret{animation:none!important}.box::before{display:none}}
 
 </style>
-<style>/* causa-raiz 20261212b: loops da primeira dobra nunca pausados por gate JS */
+<style>/* root-cause 20261212b: first-fold loops never paused by a JS gate */
 @media (prefers-reduced-motion:no-preference){.btn.p::before,.logo svg,main .box,.box::before,.cp-caret{animation-play-state:running}}</style>
 </body>
 </html>

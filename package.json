@@ -1,8 +1,8 @@
 {
   "name": "codepreview",
-  "version": "1.1.2",
+  "version": "1.2.0",
   "private": true,
-  "description": "👁️ Cole o HTML, veja o site (ou carregue a pasta do projeto) — tudo no navegador",
+  "description": "👁️ Paste the HTML, see the site (or load your project folder) — all in the browser",
   "scripts": {
     "test": "node tests/cp_test.cjs"
   },

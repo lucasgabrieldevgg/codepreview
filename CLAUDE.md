@@ -1,12 +1,13 @@
 # CodePreview
 
-Cole seu HTML e veja o site, ou carregue a pasta do projeto e veja renderizado com a estrutura real (`css/`, `js/`, `img/` e caminhos relativos), como no site publicado.
-Um mini servidor estático dentro do navegador (Service Worker + Cache API, em `sw.js`) serve os arquivos nos caminhos certos; identidade âmbar fósforo com JetBrains Mono.
-Rodar/testar: `npm install && npm test` (45 checks com jsdom, sem rede).
+Paste your HTML and see the site, or load your project folder and see it rendered with the real structure (`css/`, `js/`, `img/` and relative paths), just like the published site.
+A mini static server inside the browser (Service Worker + Cache API, in `sw.js`) serves the files at the right paths; amber phosphor identity with JetBrains Mono.
+English is the original language; pt-BR is an option via the 🌐 header picker (persisted in `localStorage` as `codepreview-lang`). Project data (`cp_mode`/`cp_html`/`cp_files`, cache `cp-v1`) is language-independent — never rename those keys.
+Run/test: `npm install && npm test` (jsdom checks, no network).
 
-# Regras de design
-- Nada de gradiente roxo/azul genérico; use cores sólidas com contraste de verdade.
-- Nada de fonte padrão sem graça; escolha uma fonte com personalidade pros títulos.
-- Nada de hero centralizado com título genérico; layout assimétrico, texto à esquerda.
-- Nada de emoji como ícone; use formas, linhas ou SVG simples.
-- Nada de cards todos iguais em fileira; varie tamanhos e espaçamentos.
+# Design rules
+- No generic purple/blue gradient; use solid colors with real contrast.
+- No bland default font; pick a typeface with personality for headings.
+- No centered hero with a generic title; asymmetric layout, left-aligned text.
+- No emoji as icons; use shapes, lines or simple SVG.
+- No identical cards in a row; vary sizes and spacing.
