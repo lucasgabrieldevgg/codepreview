@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — CodePreview</title>
+<meta name="description" content="How CodePreview handles your code: everything stays in your browser, nothing is uploaded.">
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;line-height:1.65}a{color:inherit}</style>
+</head>
+<body>
+
+<h1>Privacy — CodePreview</h1>
+<p><em>Last updated: 2026-12-18. This page describes what the code actually does; it is not legal advice.</em></p>
+<h2>Your code never leaves your browser</h2>
+<p>There is no account and no upload. Pasted HTML and loaded folders are stored only on your device: localStorage (mode, pasted HTML, file list, language choice) and the browser Cache API (the loaded project's files, served locally by a Service Worker so relative paths resolve). "Clear site" removes the preview; clearing site data in the browser removes everything.</p>
+<h2>Previewed code runs in your browser</h2>
+<p>The site you preview executes locally, like opening it directly. Only preview code you trust: a malicious page could do whatever a web page in your browser can do (for example, contact its own servers). CodePreview itself sends your files nowhere.</p>
+<h2>Third parties</h2>
+<p>Fonts load from Google Fonts, and the hosting provider (Vercel) processes standard request logs. No advertising or analytics cookies.</p>
+<h2>Contact</h2>
+<p>Questions: open an issue at <a href="https://github.com/lucsdevgg/codepreview">github.com/lucsdevgg/codepreview</a>.</p>
+<p><a href="/">← Back to CodePreview</a></p>
+
+</body>
+</html>

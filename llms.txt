@@ -1,0 +1,14 @@
+# CodePreview
+
+> Paste your HTML, see the site — or load your project folder and see it rendered with real structure (css/, js/, img/, relative paths) by a mini static server inside your browser (Service Worker + Cache API). Free, no sign-up, nothing uploaded. English is the original; Português (BR) is an option.
+
+Site: https://codepreview-lucsdevgg.vercel.app/
+Source code (MIT): https://github.com/lucsdevgg/codepreview
+
+## Key pages
+- Home / app: https://codepreview-lucsdevgg.vercel.app/
+- Privacy: https://codepreview-lucsdevgg.vercel.app/privacy.html
+
+## Notes for agents
+- For static sites (html/css/js/images/fonts); projects with a build step or backend will not render.
+- The loaded project is saved in the browser (localStorage + Cache API) so it survives closing the tab.
